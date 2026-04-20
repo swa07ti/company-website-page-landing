@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abun | Premium AI Content Writing</title>
+    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Auth & Payment Modals -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content" id="authModal">
+            <button class="close-modal">&times;</button>
+            <div class="modal-header">
+                <div class="modal-logo">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>Welcome to Abun</h3>
+                <p>Log in or create a free account to continue</p>
+            </div>
+            <form class="modal-form" onsubmit="event.preventDefault(); alert('Logged in successfully!'); closeModal();">
+                <div class="form-group">
+                    <label>Email address</label>
+                    <input type="email" placeholder="you@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-full btn-large">Continue <i class="fa-solid fa-arrow-right ml-2"></i></button>
+            </form>
+        </div>
+        <div class="modal-content" id="paymentModal">
+            <button class="close-modal">&times;</button>
+            <div class="modal-header text-left border-b mb-4 pb-4">
+                <h3>Upgrade to <span class="text-gradient" id="planName">Pro</span></h3>
+                <p>Enter your payment details.</p>
+            </div>
+            <div class="plan-summary mb-6 border border-light p-4 rounded-xl flex justify-between align-center bg-subtle">
+                 <span class="text-sm font-semibold text-main">Billed Monthly</span>
+                 <span class="font-bold text-xl font-jakarta text-main" id="planPrice">$29</span>
+            </div>
+            <form class="modal-form" onsubmit="event.preventDefault(); alert('Payment successful!'); closeModal();">
+                <div class="form-group">
+                    <label>Card details</label>
+                    <div class="fake-stripe-input">
+                        <span><i class="fa-regular fa-credit-card mr-2 text-muted"></i> Card number</span>
+                        <span>MM/YY</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-full btn-large shadow-lg hover-lift">Pay <span id="payAmount" class="ml-1">$29</span></button>
+            </form>
+        </div>
+    </div>
+    <!-- Sticky Navigation Bar (Glassmorphism) -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="brand hover-lift-icon">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span>Abun</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#workflow">How It Works</a>
+                <a href="#live-preview">Preview</a>
+                <a href="#pricing">Pricing</a>
+            </div>
+            <div class="nav-actions">
+                <a href="#" class="login-link" data-target="auth">Log in</a>
+                <!-- Persistent CTA -->
+                <a href="#" class="btn btn-primary btn-pill btn-glow hover-lift" data-target="auth">Start Writing Free</a>
+            </div>
+            <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <header class="hero">
+        <!-- Soft animated gradient background with floating blobs -->
+        <div class="hero-bg-gradient"></div>
+        <div class="float-shape shape-1"></div>
+        <div class="float-shape shape-2"></div>
+        
+        <div class="container hero-content text-center relative z-10">
+            <!-- Trust Badge -->
+            <div class="user-badge mb-6 flex-center gap-3 slide-up mx-auto">
+                <div class="avatar-group">
+                    <img src="https://i.pravatar.cc/100?img=1" alt="User">
+                    <img src="https://i.pravatar.cc/100?img=2" alt="User">
+                    <img src="https://i.pravatar.cc/100?img=3" alt="User">
+                </div>
+                <span class="text-sm font-semibold text-main">Trusted by <span class="text-primary font-bold">5,000+</span> creators</span>
+            </div>
+            <h1 class="hero-h1 slide-up stagger-1">AI Content That<br><span class="text-gradient">Actually Converts</span></h1>
+            <p class="hero-subtitle slide-up stagger-2">
+                Create valuable, SEO-optimized content in seconds with Abun. Generate high-ranking articles, scale your blog, and defeat writer's block forever.
+            </p>
+            <div class="hero-cta slide-up stagger-3">
+                <a href="#" class="btn btn-primary btn-pill btn-large btn-glow hover-lift" data-target="auth">Start Writing For Free</a>
+                <a href="#live-preview" class="btn btn-outline btn-pill btn-large hover-lift"><i class="fa-solid fa-play"></i> Watch Demo</a>
+            </div>
+        </div>
+    </header>
+    <!-- Dynamic Live Product Preview Section -->
+    <section id="live-preview" class="section bg-subtle border-t">
+        <div class="container">
+            <div class="section-title-wrap text-center slide-up">
+                <h2 class="font-jakarta text-main">See it in action</h2>
+                <p>Watch how Abun dynamically generates and scores your content in real-time.</p>
+            </div>
+            
+            <div class="hero-visual slide-up floating-mac">
+                <div class="mac-window">
+                    <div class="mac-header">
+                        <div class="mac-dots"><span></span><span></span><span></span></div>
+                        <div class="mac-title"><i class="fa-solid fa-lock text-xs mr-2 text-primary"></i> abun.com/editor</div>
+                    </div>
+                    <div class="mac-body">
+                        <!-- Sidebar -->
+                        <div class="mac-sidebar">
+                            <div class="ms-item active"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Writer</div>
+                            <div class="ms-item"><i class="fa-solid fa-chart-bar"></i> SEO Score</div>
+                            <div class="ms-item"><i class="fa-solid fa-folder-open"></i> Projects</div>
+                        </div>
+                        <!-- Main Content Editor -->
+                        <div class="mac-editor">
+                            <h2 class="editor-title text-main">How to scale B2B SaaS Growth</h2>
+                            <div class="typing-container bg-main p-4 rounded-xl border border-light">
+                                <span class="text-primary font-bold text-sm mb-2 block"><i class="fa-solid fa-robot"></i> Abun AI Generating...</span>
+                                <p id="typingEffect" class="text-muted font-inter">Waiting for prompt...</p>
+                                <span class="typing-cursor">|</span>
+                            </div>
+                        </div>
+                        <!-- Live SEO Widget -->
+                        <div class="floating-widget seo-widget">
+                            <div class="fw-header flex justify-between">SEO Score <i class="fa-solid fa-arrow-trend-up text-primary"></i></div>
+                            <div class="fw-score text-gradient"><span id="dynamicScore">52</span><span class="text-sm">/100</span></div>
+                            <div class="fw-bar"><div class="fw-progress" id="dynamicProgress" style="width: 52%;"></div></div>
+                            <div class="fw-text" id="dynamicStatus">Analyzing content...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Horizontal Workflow Section (How It Works) -->
+    <section id="workflow" class="section">
+        <div class="container">
+            <div class="section-title-wrap text-center slide-up">
+                <h2 class="font-jakarta text-main">How It Works</h2>
+                <p>From blank page to published article in three magical steps.</p>
+            </div>
+            <div class="horizontal-steps slide-up">
+                <!-- Step 1 -->
+                <div class="h-step card-hover-fx">
+                    <div class="step-icon-bg hover-bounce"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="step-num text-gradient">01</div>
+                    <h3 class="text-main font-jakarta font-bold text-xl mb-2">Input Keyword</h3>
+                    <p class="text-muted text-sm">Simply enter your target topic. Abun's system instantly analyzes top-ranking SERPs to gather context.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="h-step card-hover-fx delay-1">
+                    <div class="step-icon-bg hover-bounce"><i class="fa-solid fa-brain"></i></div>
+                    <div class="step-num text-gradient">02</div>
+                    <h3 class="text-main font-jakarta font-bold text-xl mb-2">AI Generates</h3>
+                    <p class="text-muted text-sm">Watch the editor type out perfectly structured, plagiarism-free content tailored to your brand voice.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="h-step card-hover-fx delay-2">
+                    <div class="step-icon-bg hover-bounce"><i class="fa-solid fa-rocket"></i></div>
+                    <div class="step-num text-gradient">03</div>
+                    <h3 class="text-main font-jakarta font-bold text-xl mb-2">Refine & Publish</h3>
+                    <p class="text-muted text-sm">Ensure your SEO score is green, make any final human tweaks, and export directly to your CMS.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Features Section (Interactive Cards) -->
+    <section id="features" class="section bg-subtle border-y">
+        <div class="container">
+            <div class="section-title-wrap text-center slide-up">
+                <h2 class="font-jakarta text-main">Everything you need</h2>
+            </div>
+            <div class="bento-grid">
+                <!-- Glowing Border Interactive Card -->
+                <div class="bento-item glow-border item-wide hover-lift slide-up">
+                    <div class="bento-content">
+                        <div class="bento-icon"><i class="fa-solid fa-wand-magic-sparkles hover-bounce"></i></div>
+                        <h3>Context-Aware AI Models</h3>
+                        <p>Our models are trained on high-converting SEO content, bypassing generic ChatGPT outputs and delivering expert-level tone and structure.</p>
+                    </div>
+                </div>
+                <!-- Smaller Cards with Soft Shadows -->
+                <div class="bento-item glow-border hover-lift slide-up delay-1">
+                    <div class="bento-icon-bg"><i class="fa-solid fa-chart-line"></i></div>
+                    <h4>Real-time SEO</h4>
+                    <p class="text-sm">Scores your text as you type, ensuring rankability.</p>
+                </div>
+                <div class="bento-item glow-border hover-lift slide-up delay-2">
+                    <div class="bento-icon-bg"><i class="fa-solid fa-bolt"></i></div>
+                    <h4>1-Click Export</h4>
+                    <p class="text-sm">Send instantly to WordPress, Webflow, or Notion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials Section (Auto-Scrolling Marquee) -->
+    <section id="testimonials" class="section overflow-hidden">
+        <div class="container">
+            <div class="section-title-wrap text-center slide-up">
+                <h2 class="font-jakarta text-main">Loved by writers everywhere</h2>
+            </div>
+        </div>
+        <!-- Infinite Slider -->
+        <div class="marquee-container slide-up">
+            <div class="marquee-content" id="marquee">
+                <!-- Testimonial 1 -->
+                <div class="marquee-card hover-lift">
+                    <div class="flex gap-2 mb-2 text-accent text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-main font-semibold italic text-sm mb-4">"Abun literally cut my publishing time by 80%. The SEO scoring is terrifyingly accurate."</p>
+                    <div class="flex align-center gap-3">
+                        <img src="https://i.pravatar.cc/100?img=5" class="avatar-sm">
+                        <div><strong class="block text-xs text-main">Sarah Jenkins</strong><span class="text-xs text-muted">SEO Lead, TechCorp</span></div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="marquee-card hover-lift">
+                    <div class="flex gap-2 mb-2 text-accent text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-main font-semibold italic text-sm mb-4">"The best AI writer I've used. It doesn't sound like a robot, and the CMS integrations are flawless."</p>
+                    <div class="flex align-center gap-3">
+                        <img src="https://i.pravatar.cc/100?img=8" class="avatar-sm">
+                        <div><strong class="block text-xs text-main">Mike T.</strong><span class="text-xs text-muted">Agency Owner</span></div>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="marquee-card hover-lift">
+                    <div class="flex gap-2 mb-2 text-accent text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-main font-semibold italic text-sm mb-4">"We scaled from 4 to 20 articles a month without compromising quality. Incredible tool."</p>
+                    <div class="flex align-center gap-3">
+                        <img src="https://i.pravatar.cc/100?img=12" class="avatar-sm">
+                        <div><strong class="block text-xs text-main">Elena Rostova</strong><span class="text-xs text-muted">Content Marketer</span></div>
+                    </div>
+                </div>
+                <!-- Testimonial 4 -->
+                <div class="marquee-card hover-lift">
+                    <div class="flex gap-2 mb-2 text-accent text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-main font-semibold italic text-sm mb-4">"The interface is so clean. It feels like Notion but powered by a massive AI brain."</p>
+                    <div class="flex align-center gap-3">
+                        <img src="https://i.pravatar.cc/100?img=15" class="avatar-sm">
+                        <div><strong class="block text-xs text-main">David Kim</strong><span class="text-xs text-muted">Founding Designer</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Pricing Section -->
+    <section id="pricing" class="section border-t bg-subtle">
+        <div class="container">
+            <div class="section-title-wrap text-center slide-up">
+                <h2 class="font-jakarta text-main">Predictable pricing</h2>
+            </div>
+            <div class="pricing-cards">
+                <!-- Pro Card -->
+                <div class="p-card featured slide-up hover-lift border-primary mx-auto" style="max-width: 400px; grid-column: 1 / -1;">
+                    <div class="popular-tag shadow-lg bg-primary">Best Value</div>
+                    <h3 class="font-jakarta text-primary">Pro Unlimited</h3>
+                    <div class="price text-main">$29<span>/mo</span></div>
+                    <p class="p-desc text-muted">Everything you need to dominate Search.</p>
+                    <ul class="p-features">
+                        <li><i class="fa-solid fa-check text-primary"></i> Unlimited words</li>
+                        <li><i class="fa-solid fa-check text-primary"></i> Live SEO Scoring & Research</li>
+                        <li><i class="fa-solid fa-check text-primary"></i> 50+ Framework Templates</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary btn-full shadow-md btn-glow mt-auto hover-lift" data-target="payment" data-plan="Pro" data-price="$29">Start 14-Day Free Trial</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <a href="#" class="brand mb-4 inline-flex hover-lift-icon justify-center w-full">
+                <div class="brand-logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="font-bold font-jakarta ml-2 text-main">Abun</span>
+            </a>
+            <p class="text-sm text-muted mb-6">The AI platform engineered for conversions.</p>
+            <div class="socials flex gap-4 justify-center mb-6">
+                <a href="#" class="text-muted hover-text-primary hover-bounce"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="text-muted hover-text-primary hover-bounce"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+            <p class="text-xs text-muted">&copy; 2026 Abun Inc. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js?v=9"></script>
+</body>
+</html>
